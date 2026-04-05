@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Calculator</title>
+    <link rel="stylesheet" href="test.css">
+</head>
+
+<body>
+    <div class="calculator">
+        <input type="text" id="result" disabled>
+        <div class="buttons">
+            <!-- Row 1: Clear, Operator buttons -->
+            <button class="clear-but" onclick="clearResult()">C</button>
+            <button class="opt-but" onclick="updateOperator('/')">÷</button>
+            <button class="opt-but" onclick="updateOperator('*')">×</button>
+            <button class="opt-but" onclick="updateOperator('-')">-</button>
+            
+            <!-- Row 2: 7, 8, 9, + -->
+            <button class="btn-number" onclick="updateNum('7')">7</button>
+            <button class="btn-number" onclick="updateNum('8')">8</button>
+            <button class="btn-number" onclick="updateNum('9')">9</button>
+            <button class="opt-but" onclick="updateOperator('+')">+</button>
+            
+            <!-- Row 3: 4, 5, 6 -->
+            <button class="btn-number" onclick="updateNum('4')">4</button>
+            <button class="btn-number" onclick="updateNum('5')">5</button>
+            <button class="btn-number" onclick="updateNum('6')">6</button>
+            <!-- Empty space for alignment, but iPhone has = here in some layouts, 
+                 we'll put equals in row 4 and adjust -->
+            
+            <!-- Row 4: 1, 2, 3 -->
+            <button class="btn-number" onclick="updateNum('1')">1</button>
+            <button class="btn-number" onclick="updateNum('2')">2</button>
+            <button class="btn-number" onclick="updateNum('3')">3</button>
+            
+            <!-- Row 5: 0, ., = -->
+            <button class="btn-number zero-btn" onclick="updateNum('0')">0</button>
+            <button class="opt-but" onclick="updateOperator('.')">.</button>
+            <button class="equal-but" onclick="cal()">=</button>
+        </div>
+    </div>
+
+    <script src="calculator.js"></script>
+</body>
+</html>

@@ -1,0 +1,207 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    user-select: none;
+}
+
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+.calculator {
+    background-color: #000000;
+    padding: 20px;
+    border-radius: 48px;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.2);
+    width: 360px;
+}
+
+input {
+    width: 100%;
+    font-size: 4rem;
+    padding: 20px 15px;
+    border: none;
+    background-color: #000000;
+    text-align: right;
+    margin-bottom: 20px;
+    border-radius: 10px;
+    color: #ffffff;
+    font-weight: 300;
+    font-family: inherit;
+    letter-spacing: -1px;
+    box-shadow: none;
+}
+
+.buttons {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+}
+
+button {
+    font-size: 1.8rem;
+    padding: 0;
+    background-color: #333333;
+    border: none;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: transform 0.05s, opacity 0.2s;
+    color: #ffffff;
+    aspect-ratio: 1 / 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 500;
+}
+
+button:active {
+    transform: scale(0.96);
+    opacity: 0.7;
+}
+
+/* Number buttons */
+.btn-number {
+    background-color: #333333;
+}
+
+.btn-number:hover {
+    background-color: #4a4a4a;
+}
+
+/* Operator buttons */
+.opt-but {
+    background-color: #f6a12c;
+    color: #ffffff;
+    font-size: 2rem;
+}
+
+.opt-but:hover {
+    background-color: #ffb347;
+}
+
+/* Clear button */
+.clear-but {
+    background-color: #a5a5a5;
+    color: #000000;
+    font-weight: 500;
+    font-size: 1.6rem;
+}
+
+.clear-but:hover {
+    background-color: #b8b8b8;
+}
+
+/* Equals button - positioned differently for iPhone layout */
+.equal-but {
+    background-color: #f6a12c;
+    color: #ffffff;
+    font-weight: 500;
+    border-radius: 50%;
+    aspect-ratio: 1 / 1;
+    grid-column: auto;
+}
+
+.equal-but:hover {
+    background-color: #ffb347;
+}
+
+/* Zero button - wider pill shape like iPhone */
+.zero-btn {
+    grid-column: span 2;
+    border-radius: 60px;
+    aspect-ratio: 2 / 1;
+    justify-content: flex-start;
+    padding-left: 28px;
+    font-size: 1.8rem;
+}
+
+/* iPhone-style button arrangement */
+/* Row 1: AC, +/-, %, ÷ */
+/* Row 2: 7, 8, 9, × */
+/* Row 3: 4, 5, 6, - */
+/* Row 4: 1, 2, 3, + */
+/* Row 5: 0, ., = */
+
+/* Make the decimal button match operator style */
+button[onclick*="updateOperator('.')"] {
+    background-color: #f6a12c;
+    color: #ffffff;
+    font-size: 2rem;
+}
+
+/* Ensure all operator buttons have consistent styling */
+button[onclick*="updateOperator('+')"],
+button[onclick*="updateOperator('-')"],
+button[onclick*="updateOperator('*')"],
+button[onclick*="updateOperator('/')"] {
+    background-color: #f6a12c;
+    color: #ffffff;
+}
+
+/* Responsive adjustments */
+@media (max-width: 400px) {
+    .calculator {
+        width: 320px;
+        padding: 16px;
+        border-radius: 40px;
+    }
+    
+    input {
+        font-size: 3rem;
+        padding: 15px 12px;
+        margin-bottom: 16px;
+    }
+    
+    .buttons {
+        gap: 10px;
+    }
+    
+    button {
+        font-size: 1.5rem;
+    }
+    
+    .opt-but {
+        font-size: 1.8rem;
+    }
+    
+    .zero-btn {
+        padding-left: 24px;
+        font-size: 1.5rem;
+    }
+}
+
+@media (max-width: 340px) {
+    .calculator {
+        width: 280px;
+        padding: 14px;
+        border-radius: 36px;
+    }
+    
+    input {
+        font-size: 2.5rem;
+        padding: 12px 10px;
+    }
+    
+    .buttons {
+        gap: 8px;
+    }
+    
+    button {
+        font-size: 1.3rem;
+    }
+    
+    .opt-but {
+        font-size: 1.6rem;
+    }
+    
+    .zero-btn {
+        padding-left: 20px;
+        font-size: 1.3rem;
+    }
+}
